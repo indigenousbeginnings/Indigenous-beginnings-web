@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+:root {
+  --parchment: #f7f3eb;
+  --sand: #efe8da;
+  --cedar: #6e3b2e;
+  --cedar-deep: #5a2f25;
+  --moss: #2f4f3e;
+  --moss-soft: #3d6550;
+  --charcoal: #1f1e1c;
+  --muted: #5c574e;
+  --line: #d9d0bf;
+  --success: #2f4f3e;
+  --danger: #8b3a2f;
+  --background: var(--parchment);
+  --foreground: var(--charcoal);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-parchment: var(--parchment);
+  --color-sand: var(--sand);
+  --color-cedar: var(--cedar);
+  --color-cedar-deep: var(--cedar-deep);
+  --color-moss: var(--moss);
+  --color-moss-soft: var(--moss-soft);
+  --color-charcoal: var(--charcoal);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(110, 59, 46, 0.08), transparent 55%),
+    radial-gradient(ellipse 70% 45% at 90% 0%, rgba(47, 79, 62, 0.07), transparent 50%),
+    linear-gradient(180deg, var(--parchment) 0%, var(--sand) 100%);
+  background-attachment: fixed;
+  color: var(--charcoal);
+  font-family: var(--font-body), ui-sans-serif, sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+  min-height: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cedar);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(110, 59, 46, 0.2);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  background: var(--cedar);
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 0.25rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.tap-target {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+.texture-band {
+  background-image:
+    linear-gradient(90deg, rgba(110, 59, 46, 0.04), transparent 40%),
+    repeating-linear-gradient(
+      -12deg,
+      transparent,
+      transparent 11px,
+      rgba(47, 79, 62, 0.03) 11px,
+      rgba(47, 79, 62, 0.03) 12px
+    );
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ember-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out both;
+}
+
+.animate-fade-up-delay {
+  animation: fade-up 0.8s ease-out 0.15s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fade-up 0.85s ease-out 0.3s both;
+}
+
+.animate-drift {
+  animation: soft-drift 7s ease-in-out infinite;
+}
+
+.animate-ember {
+  animation: ember-glow 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-fade-up-delay,
+  .animate-fade-up-delay-2,
+  .animate-drift,
+  .animate-ember {
+    animation: none !important;
+  }
+}

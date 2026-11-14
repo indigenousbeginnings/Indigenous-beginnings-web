@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Traditional foods placeholder">
+  <rect width="800" height="600" fill="#F7F3EB"/>
+  <rect x="180" y="160" width="440" height="260" rx="20" fill="#6E3B2E" opacity="0.15"/>
+  <path d="M220 300 C300 220 500 220 580 300 C500 380 300 380 220 300Z" fill="#6E3B2E" opacity="0.75"/>
+  <path d="M260 250 Q400 210 540 250" stroke="#2F4F3E" stroke-width="8" fill="none"/>
+  <text x="400" y="520" text-anchor="middle" fill="#2F4F3E" font-family="Georgia, serif" font-size="28">Traditional Foods</text>
+</svg>

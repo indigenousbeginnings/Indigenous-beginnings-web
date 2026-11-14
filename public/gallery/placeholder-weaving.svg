@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Weaving placeholder">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFE8DA"/>
+      <stop offset="100%" stop-color="#D9C4B0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <g stroke="#6E3B2E" stroke-width="8" fill="none" opacity="0.7">
+    <path d="M80 120 H720"/>
+    <path d="M80 200 H720"/>
+    <path d="M80 280 H720"/>
+    <path d="M80 360 H720"/>
+    <path d="M80 440 H720"/>
+    <path d="M160 80 V520"/>
+    <path d="M280 80 V520"/>
+    <path d="M400 80 V520"/>
+    <path d="M520 80 V520"/>
+    <path d="M640 80 V520"/>
+  </g>
+  <text x="400" y="560" text-anchor="middle" fill="#2F4F3E" font-family="Georgia, serif" font-size="28">Traditional Weaving</text>
+</svg>
