@@ -20,7 +20,7 @@ export default async function AdminLoginPage({ searchParams }: Props) {
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-4 py-12 sm:px-6">
       <div className="mb-6 flex items-center gap-3">
-        <DragonflyEmblem className="h-12 w-12" />
+        <DragonflyEmblem className="h-14 w-14" />
         <div>
           <h1 className="font-display text-3xl text-cedar">Admin login</h1>
           <p className="text-base text-muted">Sign in with your Supabase Auth account.</p>

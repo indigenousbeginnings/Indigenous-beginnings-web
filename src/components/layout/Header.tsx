@@ -25,13 +25,11 @@ export function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link
           href="/"
-          className="flex min-h-12 items-center gap-3 rounded-md focus-visible:outline-none"
+          className="flex min-h-12 items-center rounded-md focus-visible:outline-none"
           onClick={() => setOpen(false)}
+          aria-label={SITE_NAME}
         >
-          <DragonflyEmblem className="h-11 w-11" />
-          <span className="font-display text-xl leading-tight text-cedar sm:text-2xl">
-            {SITE_NAME}
-          </span>
+          <DragonflyEmblem className="h-14 w-14 sm:h-16 sm:w-16" priority />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
