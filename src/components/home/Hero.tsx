@@ -38,7 +38,10 @@ export function Hero() {
 
         <div className="relative flex justify-center lg:justify-end">
           <div className="animate-drift relative">
-            <DragonflyEmblem className="h-56 w-56 sm:h-72 sm:w-72" />
+            <DragonflyEmblem
+              className="h-56 w-56 sm:h-72 sm:w-72"
+              priority
+            />
             <div
               className="absolute inset-0 -z-10 rounded-full bg-gradient-to-br from-sand via-parchment to-moss/10"
               aria-hidden="true"
