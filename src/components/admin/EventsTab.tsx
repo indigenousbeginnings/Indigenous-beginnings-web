@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { Input, Select, TextArea } from "@/components/ui/Input";
 import { WORKSHOP_CATEGORIES } from "@/lib/constants";
 import type { ActionResult, Rsvp, WorkshopWithSpots } from "@/lib/types";
-import { downloadCsv, formatWorkshopRange, toCsv } from "@/lib/utils";
+import { downloadCsv, formatWorkshopRange, isUnlimitedSpots, toCsv } from "@/lib/utils";
 
 const initial: ActionResult | null = null;
 
@@ -21,6 +21,7 @@ type Props = {
 
 export function EventsTab({ workshops, rsvpsByWorkshop }: Props) {
   const [editing, setEditing] = useState<WorkshopWithSpots | null>(null);
+  const [unlimited, setUnlimited] = useState(false);
   const [formKey, setFormKey] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(
     workshops[0]?.id ?? null,
@@ -32,6 +33,7 @@ export function EventsTab({ workshops, rsvpsByWorkshop }: Props) {
   function openEditor(workshop: WorkshopWithSpots | null) {
     setFormKey((k) => k + 1);
     setEditing(workshop);
+    setUnlimited(workshop ? isUnlimitedSpots(workshop.max_spots) : false);
   }
 
   const selected = workshops.find((w) => w.id === selectedId) || null;
@@ -127,14 +129,28 @@ export function EventsTab({ workshops, rsvpsByWorkshop }: Props) {
             type="datetime-local"
             defaultValue={editing.ends_at ? editing.ends_at.slice(0, 16) : undefined}
           />
-          <Input
-            label="Max spots"
-            name="max_spots"
-            type="number"
-            min={1}
-            required
-            defaultValue={editing.max_spots}
-          />
+          <label className="flex items-center gap-3 text-base">
+            <input
+              type="checkbox"
+              name="unlimited_spots"
+              checked={unlimited}
+              onChange={(e) => setUnlimited(e.target.checked)}
+              className="h-5 w-5"
+            />
+            Unlimited / No spot limit
+          </label>
+          {!unlimited ? (
+            <Input
+              label="Max spots"
+              name="max_spots"
+              type="number"
+              min={1}
+              required
+              defaultValue={editing.max_spots ?? 12}
+            />
+          ) : (
+            <input type="hidden" name="max_spots" value="" />
+          )}
           <label className="flex items-center gap-3 text-base">
             <input
               type="checkbox"
@@ -171,7 +187,9 @@ export function EventsTab({ workshops, rsvpsByWorkshop }: Props) {
               <p className="font-display text-xl text-charcoal">{workshop.title}</p>
               <p className="text-sm text-muted">
                 {formatWorkshopRange(workshop.starts_at, workshop.ends_at)} ·{" "}
-                {workshop.spots_remaining} spots left
+                {isUnlimitedSpots(workshop.max_spots)
+                  ? "Open Gathering"
+                  : `${workshop.spots_remaining} spots left`}
               </p>
             </button>
             <div className="flex flex-wrap gap-2">
@@ -229,19 +247,28 @@ export function EventsTab({ workshops, rsvpsByWorkshop }: Props) {
               </div>
               <RosterList rows={confirmed} />
             </div>
-            <div>
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <h4 className="font-semibold text-cedar">Waitlist ({waitlist.length})</h4>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  onClick={() => exportRoster(waitlist, "waitlist")}
-                >
-                  Export CSV
-                </Button>
+            {!isUnlimitedSpots(selected.max_spots) ? (
+              <div>
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <h4 className="font-semibold text-cedar">Waitlist ({waitlist.length})</h4>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    onClick={() => exportRoster(waitlist, "waitlist")}
+                  >
+                    Export CSV
+                  </Button>
+                </div>
+                <RosterList rows={waitlist} />
               </div>
-              <RosterList rows={waitlist} />
-            </div>
+            ) : (
+              <div>
+                <h4 className="mb-2 font-semibold text-moss">Open Gathering</h4>
+                <p className="text-sm text-muted">
+                  No spot limit — RSVPs are confirmed for headcount and updates.
+                </p>
+              </div>
+            )}
           </div>
         </section>
       ) : null}

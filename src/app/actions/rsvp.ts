@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { createServiceClient } from "@/lib/supabase/server";
 import { getWorkshopById } from "@/lib/workshops";
-import { isSupabaseConfigured } from "@/lib/utils";
+import { isSupabaseConfigured, isUnlimitedSpots } from "@/lib/utils";
 import type { ActionResult } from "@/lib/types";
 
 const schema = z.object({
@@ -38,8 +38,9 @@ export async function submitRsvp(
     return { success: false, message: "That workshop could not be found." };
   }
 
+  const unlimited = isUnlimitedSpots(workshop.max_spots);
   const status =
-    workshop.spots_remaining >= parsed.data.guests_count
+    unlimited || workshop.spots_remaining >= parsed.data.guests_count
       ? "confirmed"
       : "waitlist";
 
@@ -57,20 +58,23 @@ export async function submitRsvp(
   try {
     const supabase = createServiceClient();
 
-    // Re-check spots under service role
-    const { data: confirmed } = await supabase
-      .from("rsvps")
-      .select("guests_count")
-      .eq("workshop_id", workshop.id)
-      .eq("status", "confirmed");
+    let finalStatus: "confirmed" | "waitlist" = "confirmed";
+    if (!unlimited) {
+      // Re-check spots under service role
+      const { data: confirmed } = await supabase
+        .from("rsvps")
+        .select("guests_count")
+        .eq("workshop_id", workshop.id)
+        .eq("status", "confirmed");
 
-    const taken = (confirmed || []).reduce(
-      (sum, row) => sum + (row.guests_count as number),
-      0,
-    );
-    const remaining = Math.max(0, workshop.max_spots - taken);
-    const finalStatus =
-      remaining >= parsed.data.guests_count ? "confirmed" : "waitlist";
+      const taken = (confirmed || []).reduce(
+        (sum, row) => sum + (row.guests_count as number),
+        0,
+      );
+      const remaining = Math.max(0, (workshop.max_spots ?? 0) - taken);
+      finalStatus =
+        remaining >= parsed.data.guests_count ? "confirmed" : "waitlist";
+    }
 
     const { error } = await supabase.from("rsvps").insert({
       workshop_id: workshop.id,

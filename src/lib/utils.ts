@@ -58,6 +58,11 @@ export function isSupabaseConfigured() {
   );
 }
 
+/** null or 0 means Unlimited / Open Gathering */
+export function isUnlimitedSpots(maxSpots: number | null | undefined) {
+  return maxSpots == null || maxSpots === 0;
+}
+
 export function siteUrl() {
   return (
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||

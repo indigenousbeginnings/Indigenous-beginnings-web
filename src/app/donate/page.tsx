@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
+import { CONTACT_EMAIL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Donate",
@@ -7,8 +8,25 @@ export const metadata: Metadata = {
     "Support Indigenous Beginnings — cedar, wool, hides, natural dyes, and elder honorariums.",
 };
 
+function isLiveZeffyUrl(url: string | undefined): url is string {
+  if (!url) return false;
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  // Placeholder / unset defaults that are not a real donation form
+  if (
+    trimmed === "https://www.zeffy.com" ||
+    trimmed === "https://www.zeffy.com/" ||
+    trimmed === "https://zeffy.com" ||
+    trimmed === "https://zeffy.com/"
+  ) {
+    return false;
+  }
+  return true;
+}
+
 export default function DonatePage() {
   const zeffyUrl = process.env.NEXT_PUBLIC_ZEFFY_URL;
+  const hasZeffy = isLiveZeffyUrl(zeffyUrl);
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
@@ -32,12 +50,14 @@ export default function DonatePage() {
       </ul>
 
       <div className="mt-10 rounded-md border border-line bg-sand/60 p-6 texture-band">
-        <h2 className="font-display text-2xl text-charcoal">Donate with 0% fees via Zeffy</h2>
+        <h2 className="font-display text-2xl text-charcoal">
+          {hasZeffy ? "Donate with 0% fees via Zeffy" : "How to donate"}
+        </h2>
         <p className="mt-3 text-base text-muted">
           Indigenous Beginnings is a registered 501(c)(3) nonprofit. Donations support grassroots
           cultural education in Tulalip and Nooksack, WA.
         </p>
-        {zeffyUrl ? (
+        {hasZeffy ? (
           <div className="mt-6 space-y-4">
             <Button href={zeffyUrl} variant="primary" className="w-full sm:w-auto">
               Donate with 0% Fees via Zeffy
@@ -52,18 +72,19 @@ export default function DonatePage() {
             </div>
           </div>
         ) : (
-          <div className="mt-6 space-y-3">
-            <Button
-              href="#"
-              variant="primary"
-              className="pointer-events-none w-full opacity-80 sm:w-auto"
-              aria-disabled="true"
-            >
-              Donate with 0% Fees via Zeffy
-            </Button>
-            <p className="text-sm text-muted" role="note">
-              Zeffy embed placeholder — set <code className="text-cedar">NEXT_PUBLIC_ZEFFY_URL</code>{" "}
-              to enable the live donation form.
+          <div
+            className="mt-6 rounded-md border border-moss/25 bg-parchment/90 p-5"
+            role="note"
+          >
+            <p className="text-lg text-charcoal">
+              Our online donation form is being set up. To give in the meantime, please email{" "}
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="font-semibold text-cedar underline-offset-4 hover:underline"
+              >
+                {CONTACT_EMAIL}
+              </a>{" "}
+              and we’ll share the best way to support this work.
             </p>
           </div>
         )}

@@ -6,7 +6,7 @@ import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
 import { Input, Select } from "@/components/ui/Input";
 import type { ActionResult, WorkshopWithSpots } from "@/lib/types";
-import { formatWorkshopRange } from "@/lib/utils";
+import { formatWorkshopRange, isUnlimitedSpots } from "@/lib/utils";
 
 const initial: ActionResult | null = null;
 
@@ -69,9 +69,11 @@ export function RsvpModal({ workshop, open, onClose }: Props) {
             required
             defaultValue="1"
             hint={
-              workshop.spots_remaining > 0
-                ? `${workshop.spots_remaining} spot${workshop.spots_remaining === 1 ? "" : "s"} remaining`
-                : "This workshop is currently full — new RSVPs join the waitlist."
+              isUnlimitedSpots(workshop.max_spots)
+                ? "Open Gathering — All Welcome. RSVP helps us plan headcount and send updates."
+                : workshop.spots_remaining > 0
+                  ? `${workshop.spots_remaining} spot${workshop.spots_remaining === 1 ? "" : "s"} remaining`
+                  : "This workshop is currently full — new RSVPs join the waitlist."
             }
           >
             {[1, 2, 3, 4].map((n) => (

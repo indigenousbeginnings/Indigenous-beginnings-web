@@ -30,7 +30,8 @@ const workshopSchema = z.object({
   location: z.string().trim().min(2),
   starts_at: z.string().min(1),
   ends_at: z.string().optional(),
-  max_spots: z.coerce.number().int().min(1).max(200),
+  unlimited_spots: z.coerce.boolean().optional(),
+  max_spots: z.coerce.number().int().min(1).max(200).optional(),
   is_published: z.coerce.boolean().optional(),
 });
 
@@ -41,6 +42,10 @@ export async function saveWorkshop(
   const auth = await requireAdmin();
   if (!auth.ok) return { success: false, message: auth.message };
 
+  const unlimited =
+    formData.get("unlimited_spots") === "on" ||
+    formData.get("unlimited_spots") === "true";
+
   const parsed = workshopSchema.safeParse({
     id: formData.get("id") || undefined,
     title: formData.get("title"),
@@ -49,7 +54,8 @@ export async function saveWorkshop(
     location: formData.get("location"),
     starts_at: formData.get("starts_at"),
     ends_at: formData.get("ends_at") || undefined,
-    max_spots: formData.get("max_spots"),
+    unlimited_spots: unlimited,
+    max_spots: unlimited ? undefined : formData.get("max_spots"),
     is_published: formData.get("is_published") === "on" || formData.get("is_published") === "true",
   });
 
@@ -58,6 +64,10 @@ export async function saveWorkshop(
       success: false,
       message: parsed.error.issues[0]?.message || "Invalid workshop details.",
     };
+  }
+
+  if (!parsed.data.unlimited_spots && parsed.data.max_spots == null) {
+    return { success: false, message: "Max spots is required unless unlimited." };
   }
 
   const supabase = createServiceClient();
@@ -70,7 +80,7 @@ export async function saveWorkshop(
     ends_at: parsed.data.ends_at
       ? new Date(parsed.data.ends_at).toISOString()
       : null,
-    max_spots: parsed.data.max_spots,
+    max_spots: parsed.data.unlimited_spots ? null : parsed.data.max_spots!,
     is_published: parsed.data.is_published ?? true,
   };
 
