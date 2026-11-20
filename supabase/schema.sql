@@ -12,7 +12,8 @@ create table if not exists public.workshops (
   location text not null default '',
   starts_at timestamptz not null,
   ends_at timestamptz,
-  max_spots integer not null default 12 check (max_spots > 0),
+  -- null or 0 = Unlimited / Open Gathering (no spot limit, no waitlist)
+  max_spots integer null default 12 check (max_spots is null or max_spots >= 0),
   is_published boolean not null default true,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -134,3 +135,9 @@ create policy "Admins manage subscribers"
 -- Suggested policies (Storage → Policies):
 --   SELECT: public
 --   INSERT/UPDATE/DELETE: authenticated
+
+-- Migration (existing DBs): allow Open Gatherings with nullable/zero max_spots
+-- alter table public.workshops drop constraint if exists workshops_max_spots_check;
+-- alter table public.workshops alter column max_spots drop not null;
+-- alter table public.workshops add constraint workshops_max_spots_check
+--   check (max_spots is null or max_spots >= 0);

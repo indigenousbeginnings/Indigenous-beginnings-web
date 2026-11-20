@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { WORKSHOP_CATEGORIES, type WorkshopCategory } from "@/lib/constants";
 import type { WorkshopWithSpots } from "@/lib/types";
-import { cn, formatWorkshopRange } from "@/lib/utils";
+import { cn, formatWorkshopRange, isUnlimitedSpots } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { RsvpModal } from "./RsvpModal";
 
@@ -88,11 +88,17 @@ export function WorkshopList({ workshops, showFilters = true }: Props) {
                   </p>
                   <p className="text-base text-muted">{workshop.location}</p>
                   <p className="max-w-2xl text-base text-charcoal">{workshop.description}</p>
-                  <p className="text-base font-semibold text-cedar">
-                    {workshop.spots_remaining > 0
-                      ? `${workshop.spots_remaining} spot${workshop.spots_remaining === 1 ? "" : "s"} remaining`
-                      : "Full — waitlist available"}
-                  </p>
+                  {isUnlimitedSpots(workshop.max_spots) ? (
+                    <p className="inline-flex items-center rounded-md border border-moss/30 bg-moss/10 px-3 py-1 text-sm font-semibold text-moss">
+                      Open Gathering — All Welcome
+                    </p>
+                  ) : (
+                    <p className="text-base font-semibold text-cedar">
+                      {workshop.spots_remaining > 0
+                        ? `${workshop.spots_remaining} spot${workshop.spots_remaining === 1 ? "" : "s"} remaining`
+                        : "Full — waitlist available"}
+                    </p>
+                  )}
                 </div>
                 <Button
                   type="button"

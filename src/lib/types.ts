@@ -10,7 +10,8 @@ export interface Workshop {
   location: string;
   starts_at: string;
   ends_at: string | null;
-  max_spots: number;
+  /** null or 0 = Unlimited / Open Gathering */
+  max_spots: number | null;
   is_published: boolean;
   created_at?: string;
   updated_at?: string;
@@ -18,6 +19,7 @@ export interface Workshop {
 
 export interface WorkshopWithSpots extends Workshop {
   confirmed_guests: number;
+  /** Large sentinel when unlimited; otherwise remaining capacity */
   spots_remaining: number;
 }
 

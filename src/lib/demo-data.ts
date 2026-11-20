@@ -1,83 +1,25 @@
 import type { GalleryItem, Subscriber, Workshop, WorkshopWithSpots } from "./types";
-
-function daysFromNow(days: number, hour = 10) {
-  const d = new Date();
-  d.setDate(d.getDate() + days);
-  d.setHours(hour, 0, 0, 0);
-  return d.toISOString();
-}
+import { isUnlimitedSpots } from "./utils";
 
 export function getDemoWorkshops(): Workshop[] {
   return [
     {
-      id: "demo-weave-1",
-      title: "Cedar Bark Weaving for Beginners",
+      id: "demo-alder-1",
+      title: "Alder Cone Gathering",
       description:
-        "Learn foundational cedar bark preparation and a simple starter weave with community culture bearers. Materials provided.",
-      category: "Weaving",
-      location: "Tulalip, WA",
-      starts_at: daysFromNow(12, 10),
-      ends_at: daysFromNow(12, 14),
-      max_spots: 12,
-      is_published: true,
-    },
-    {
-      id: "demo-plant-1",
-      title: "Spring Nettle Harvest & Tea",
-      description:
-        "Identify, respectfully harvest, and prepare stinging nettle for nourishing teas and greens. Bring closed-toe shoes.",
+        "Join Indigenous Beginnings for a community gathering to harvest alder cones for traditional natural dyeing and plant stewardship. Tentative date and time—RSVP to receive updates.",
       category: "Plant Medicine",
-      location: "Nooksack, WA",
-      starts_at: daysFromNow(19, 9),
-      ends_at: daysFromNow(19, 12),
-      max_spots: 15,
-      is_published: true,
-    },
-    {
-      id: "demo-food-1",
-      title: "Salmon Smoking with Elders",
-      description:
-        "Intergenerational learning around traditional salmon smoking, fire care, and food stewardship stories.",
-      category: "Traditional Foods",
-      location: "Tulalip, WA",
-      starts_at: daysFromNow(26, 11),
-      ends_at: daysFromNow(26, 16),
-      max_spots: 10,
-      is_published: true,
-    },
-    {
-      id: "demo-community-1",
-      title: "Community Circle & Story Sharing",
-      description:
-        "A welcoming gathering for adults and elders to share stories, ask questions, and connect across generations.",
-      category: "Community",
-      location: "Tulalip, WA",
-      starts_at: daysFromNow(33, 13),
-      ends_at: daysFromNow(33, 15),
-      max_spots: 20,
-      is_published: true,
-    },
-    {
-      id: "demo-weave-2",
-      title: "Coast Salish Wool & Natural Dyes",
-      description:
-        "Explore wool preparation and natural dye baths inspired by traditional Coast Salish practices.",
-      category: "Weaving",
-      location: "Nooksack, WA",
-      starts_at: daysFromNow(40, 10),
-      ends_at: daysFromNow(40, 15),
-      max_spots: 8,
+      location: "Nooksack Market Center",
+      starts_at: "2026-12-11T12:30:00-08:00",
+      ends_at: null,
+      max_spots: null,
       is_published: true,
     },
   ];
 }
 
 const demoConfirmed: Record<string, number> = {
-  "demo-weave-1": 5,
-  "demo-plant-1": 9,
-  "demo-food-1": 10,
-  "demo-community-1": 4,
-  "demo-weave-2": 2,
+  "demo-alder-1": 0,
 };
 
 export function withDemoSpots(workshops: Workshop[]): WorkshopWithSpots[] {
@@ -86,7 +28,9 @@ export function withDemoSpots(workshops: Workshop[]): WorkshopWithSpots[] {
     return {
       ...w,
       confirmed_guests: confirmed,
-      spots_remaining: Math.max(0, w.max_spots - confirmed),
+      spots_remaining: isUnlimitedSpots(w.max_spots)
+        ? Number.MAX_SAFE_INTEGER
+        : Math.max(0, (w.max_spots ?? 0) - confirmed),
     };
   });
 }

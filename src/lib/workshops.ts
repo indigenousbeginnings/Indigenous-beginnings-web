@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import { getDemoWorkshops, withDemoSpots } from "./demo-data";
 import { tryCreateClient, createServiceClient } from "./supabase/server";
-import { isSupabaseConfigured } from "./utils";
+import { isSupabaseConfigured, isUnlimitedSpots } from "./utils";
 import type { Rsvp, Workshop, WorkshopWithSpots } from "./types";
 import type { WorkshopCategory } from "./constants";
 
@@ -15,7 +15,9 @@ function computeSpots(
   return {
     ...workshop,
     confirmed_guests: confirmed,
-    spots_remaining: Math.max(0, workshop.max_spots - confirmed),
+    spots_remaining: isUnlimitedSpots(workshop.max_spots)
+      ? Number.MAX_SAFE_INTEGER
+      : Math.max(0, (workshop.max_spots ?? 0) - confirmed),
   };
 }
 
