@@ -23,7 +23,7 @@ async function getSubscribers(): Promise<Subscriber[]> {
   try {
     const supabase = createServiceClient();
     const { data, error } = await supabase
-      .from("subscribers")
+      .from("listserv_subscribers")
       .select("*")
       .order("created_at", { ascending: false });
     if (error || !data) return getDemoSubscribers();

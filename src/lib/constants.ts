@@ -1,7 +1,7 @@
 export const SITE_NAME = "Indigenous Beginnings";
 export const SITE_TAGLINE =
   "Reconnecting Indigenous people with their ancestral homelands through place-based cultural education, stewardship, and intergenerational learning.";
-export const CONTACT_EMAIL = "indigenousbeginnings@hotmail.com";
+export const CONTACT_EMAIL = "indigenousbeginningswa@gmail.com";
 export const SERVICE_AREAS = ["Tulalip, WA", "Nooksack, WA"] as const;
 export const FOUNDED = "July 2021";
 

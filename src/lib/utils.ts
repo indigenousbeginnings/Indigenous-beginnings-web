@@ -20,9 +20,9 @@ export function formatWorkshopTime(iso: string) {
   }
 }
 
-export function formatWorkshopRange(startsAt: string, endsAt: string | null) {
-  const date = formatWorkshopDate(startsAt);
-  const start = formatWorkshopTime(startsAt);
+export function formatWorkshopRange(eventDate: string, endsAt: string | null) {
+  const date = formatWorkshopDate(eventDate);
+  const start = formatWorkshopTime(eventDate);
   if (!endsAt) return `${date} · ${start}`;
   return `${date} · ${start} – ${formatWorkshopTime(endsAt)}`;
 }
@@ -68,4 +68,13 @@ export function siteUrl() {
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
     "http://localhost:3000"
   );
+}
+
+export function openGatheringBadge(workshop: {
+  status_badge?: string | null;
+  max_spots?: number | null;
+}) {
+  if (workshop.status_badge?.trim()) return workshop.status_badge.trim();
+  if (isUnlimitedSpots(workshop.max_spots)) return "Open Gathering — All Welcome";
+  return null;
 }

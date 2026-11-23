@@ -28,8 +28,9 @@ const workshopSchema = z.object({
   description: z.string().trim().min(10),
   category: z.enum(WORKSHOP_CATEGORIES),
   location: z.string().trim().min(2),
-  starts_at: z.string().min(1),
+  event_date: z.string().min(1),
   ends_at: z.string().optional(),
+  status_badge: z.string().trim().optional(),
   unlimited_spots: z.coerce.boolean().optional(),
   max_spots: z.coerce.number().int().min(1).max(200).optional(),
   is_published: z.coerce.boolean().optional(),
@@ -52,8 +53,9 @@ export async function saveWorkshop(
     description: formData.get("description"),
     category: formData.get("category"),
     location: formData.get("location"),
-    starts_at: formData.get("starts_at"),
+    event_date: formData.get("event_date"),
     ends_at: formData.get("ends_at") || undefined,
+    status_badge: formData.get("status_badge") || undefined,
     unlimited_spots: unlimited,
     max_spots: unlimited ? undefined : formData.get("max_spots"),
     is_published: formData.get("is_published") === "on" || formData.get("is_published") === "true",
@@ -76,10 +78,11 @@ export async function saveWorkshop(
     description: parsed.data.description,
     category: parsed.data.category,
     location: parsed.data.location,
-    starts_at: new Date(parsed.data.starts_at).toISOString(),
+    event_date: new Date(parsed.data.event_date).toISOString(),
     ends_at: parsed.data.ends_at
       ? new Date(parsed.data.ends_at).toISOString()
       : null,
+    status_badge: parsed.data.status_badge || null,
     max_spots: parsed.data.unlimited_spots ? null : parsed.data.max_spots!,
     is_published: parsed.data.is_published ?? true,
   };
@@ -123,7 +126,7 @@ export async function notifyEmailList(workshopId: string): Promise<ActionResult>
   const supabase = createServiceClient();
   const { data: workshop, error: wErr } = await supabase
     .from("workshops")
-    .select("id, title, description, location, starts_at, category")
+    .select("id, title, description, location, event_date, category")
     .eq("id", workshopId)
     .single();
 
@@ -132,7 +135,7 @@ export async function notifyEmailList(workshopId: string): Promise<ActionResult>
   }
 
   const { data: subscribers, error: sErr } = await supabase
-    .from("subscribers")
+    .from("listserv_subscribers")
     .select("email, unsubscribe_token")
     .eq("is_active", true);
 

@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { WORKSHOP_CATEGORIES, type WorkshopCategory } from "@/lib/constants";
 import type { WorkshopWithSpots } from "@/lib/types";
-import { cn, formatWorkshopRange, isUnlimitedSpots } from "@/lib/utils";
+import { cn, formatWorkshopRange, openGatheringBadge } from "@/lib/utils";
+import { buildGoogleCalendarUrl, downloadIcsFile } from "@/lib/calendar";
 import { Button } from "@/components/ui/Button";
 import { RsvpModal } from "./RsvpModal";
 
@@ -69,6 +70,7 @@ export function WorkshopList({ workshops, showFilters = true }: Props) {
         <ul className="divide-y divide-line">
           {filtered.map((workshop) => {
             const isHighlight = highlight === workshop.id;
+            const badge = openGatheringBadge(workshop);
             return (
               <li
                 key={workshop.id}
@@ -84,13 +86,13 @@ export function WorkshopList({ workshops, showFilters = true }: Props) {
                   </p>
                   <h3 className="font-display text-2xl text-charcoal">{workshop.title}</h3>
                   <p className="text-base text-muted">
-                    {formatWorkshopRange(workshop.starts_at, workshop.ends_at)}
+                    {formatWorkshopRange(workshop.event_date, workshop.ends_at)}
                   </p>
                   <p className="text-base text-muted">{workshop.location}</p>
                   <p className="max-w-2xl text-base text-charcoal">{workshop.description}</p>
-                  {isUnlimitedSpots(workshop.max_spots) ? (
+                  {badge ? (
                     <p className="inline-flex items-center rounded-md border border-moss/30 bg-moss/10 px-3 py-1 text-sm font-semibold text-moss">
-                      Open Gathering — All Welcome
+                      {badge}
                     </p>
                   ) : (
                     <p className="text-base font-semibold text-cedar">
@@ -100,13 +102,33 @@ export function WorkshopList({ workshops, showFilters = true }: Props) {
                     </p>
                   )}
                 </div>
-                <Button
-                  type="button"
-                  onClick={() => setSelected(workshop)}
-                  className="shrink-0 self-start"
-                >
-                  RSVP
-                </Button>
+                <div className="flex shrink-0 flex-col gap-2 self-start sm:items-end">
+                  <Button type="button" onClick={() => setSelected(workshop)}>
+                    RSVP
+                  </Button>
+                  <div className="flex flex-wrap gap-2 sm:justify-end">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      onClick={() => downloadIcsFile(workshop)}
+                    >
+                      Add .ics
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      onClick={() =>
+                        window.open(
+                          buildGoogleCalendarUrl(workshop),
+                          "_blank",
+                          "noopener,noreferrer",
+                        )
+                      }
+                    >
+                      Google Calendar
+                    </Button>
+                  </div>
+                </div>
               </li>
             );
           })}

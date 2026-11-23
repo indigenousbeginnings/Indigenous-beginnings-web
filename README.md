@@ -7,7 +7,7 @@ Mobile-first website for **Indigenous Beginnings**, a Tulalip & Nooksack, WA gra
 - Next.js App Router (TypeScript)
 - Tailwind CSS
 - Supabase (`@supabase/ssr`) — workshops, RSVPs, gallery, listserv, Auth
-- Resend — contact form & listserv workshop notifications
+- Resend — contact form, RSVP, and listserv notifications
 - `browser-image-compression` — admin photo uploads
 
 ## Getting started
@@ -19,7 +19,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Without env vars, the site runs in **demo mode** with sample workshops and gallery placeholders.
+Without env vars, the site runs in **demo mode** with sample workshops (including Alder Cone Gathering) and gallery placeholders.
 
 ## Supabase setup
 
@@ -35,11 +35,19 @@ Without env vars, the site runs in **demo mode** with sample workshops and galle
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public anon key |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-side writes / admin |
-| `RESEND_API_KEY` | Contact + listserv email |
-| `RESEND_FROM_EMAIL` | Verified from address |
-| `CONTACT_TO_EMAIL` | Defaults to indigenousbeginnings@hotmail.com |
+| `RESEND_API_KEY` | Contact + RSVP + listserv email |
+| `RESEND_FROM_EMAIL` | Verified from address (defaults to `onboarding@resend.dev`) |
+| `CONTACT_RECIPIENT_EMAIL` | Defaults to indigenousbeginningswa@gmail.com |
 | `NEXT_PUBLIC_SITE_URL` | Absolute links in emails |
 | `NEXT_PUBLIC_ZEFFY_URL` | Donate page / embed |
+
+## API routes
+
+| Path | Description |
+| --- | --- |
+| `POST /api/contact` | Contact form → Supabase + Resend |
+| `POST /api/listserv` | Listserv signup → Supabase upsert + Resend |
+| `POST /api/rsvp` | Workshop RSVP → Supabase + Resend |
 
 ## Routes
 
@@ -47,7 +55,7 @@ Without env vars, the site runs in **demo mode** with sample workshops and galle
 | --- | --- |
 | `/` | Home — mission, pillars, upcoming workshops, listserv |
 | `/about` | Story, impact, Tulalip News |
-| `/workshops` | Filterable calendar + RSVP |
+| `/workshops` | Filterable calendar + RSVP + Add to Calendar |
 | `/gallery` | Photo archive + lightbox |
 | `/donate` | Zeffy donation |
 | `/contact` | Inquiry + listserv |

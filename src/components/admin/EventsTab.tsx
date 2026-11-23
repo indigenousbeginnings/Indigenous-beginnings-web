@@ -72,8 +72,9 @@ export function EventsTab({ workshops, rsvpsByWorkshop }: Props) {
               description: "",
               category: "Community",
               location: "Tulalip, WA",
-              starts_at: "",
+              event_date: "",
               ends_at: null,
+              status_badge: null,
               max_spots: 12,
               is_published: true,
               confirmed_guests: 0,
@@ -113,13 +114,13 @@ export function EventsTab({ workshops, rsvpsByWorkshop }: Props) {
             defaultValue={editing.location}
           />
           <Input
-            label="Starts at"
-            name="starts_at"
+            label="Event date"
+            name="event_date"
             type="datetime-local"
             required
             defaultValue={
-              editing.starts_at
-                ? editing.starts_at.slice(0, 16)
+              editing.event_date
+                ? editing.event_date.slice(0, 16)
                 : undefined
             }
           />
@@ -128,6 +129,12 @@ export function EventsTab({ workshops, rsvpsByWorkshop }: Props) {
             name="ends_at"
             type="datetime-local"
             defaultValue={editing.ends_at ? editing.ends_at.slice(0, 16) : undefined}
+          />
+          <Input
+            label="Status badge (optional)"
+            name="status_badge"
+            defaultValue={editing.status_badge ?? ""}
+            hint="e.g. Open Gathering — All Welcome"
           />
           <label className="flex items-center gap-3 text-base">
             <input
@@ -186,10 +193,11 @@ export function EventsTab({ workshops, rsvpsByWorkshop }: Props) {
             >
               <p className="font-display text-xl text-charcoal">{workshop.title}</p>
               <p className="text-sm text-muted">
-                {formatWorkshopRange(workshop.starts_at, workshop.ends_at)} ·{" "}
-                {isUnlimitedSpots(workshop.max_spots)
-                  ? "Open Gathering"
-                  : `${workshop.spots_remaining} spots left`}
+                {formatWorkshopRange(workshop.event_date, workshop.ends_at)} ·{" "}
+                {workshop.status_badge ||
+                  (isUnlimitedSpots(workshop.max_spots)
+                    ? "Open Gathering"
+                    : `${workshop.spots_remaining} spots left`)}
               </p>
             </button>
             <div className="flex flex-wrap gap-2">
