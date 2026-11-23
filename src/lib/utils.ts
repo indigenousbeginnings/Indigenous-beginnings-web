@@ -1,4 +1,7 @@
-import { format, parseISO } from "date-fns";
+import { formatInTimeZone } from "date-fns-tz";
+import { parseISO } from "date-fns";
+
+const PACIFIC = "America/Los_Angeles";
 
 export function cn(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
@@ -6,7 +9,7 @@ export function cn(...classes: Array<string | false | null | undefined>) {
 
 export function formatWorkshopDate(iso: string) {
   try {
-    return format(parseISO(iso), "EEEE, MMMM d, yyyy");
+    return formatInTimeZone(parseISO(iso), PACIFIC, "EEEE, MMMM d, yyyy");
   } catch {
     return iso;
   }
@@ -14,7 +17,7 @@ export function formatWorkshopDate(iso: string) {
 
 export function formatWorkshopTime(iso: string) {
   try {
-    return format(parseISO(iso), "h:mm a");
+    return formatInTimeZone(parseISO(iso), PACIFIC, "h:mm a");
   } catch {
     return "";
   }
