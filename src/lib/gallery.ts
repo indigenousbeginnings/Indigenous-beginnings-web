@@ -1,9 +1,32 @@
 import { connection } from "next/server";
-import { DEMO_GALLERY } from "./demo-data";
+import { STATIC_GALLERY } from "./demo-data";
+import { galleryImageSrc } from "./gallery-url";
 import { tryCreateClient } from "./supabase/server";
 import { isSupabaseConfigured } from "./utils";
 import type { GalleryItem } from "./types";
 import type { WorkshopCategory } from "./constants";
+
+function galleryItemKey(url: string) {
+  return galleryImageSrc(url).trim();
+}
+
+/** Admin uploads first, then static photos. Duplicate image URLs are skipped. */
+export function mergeGalleryItems(
+  remote: GalleryItem[],
+  local: GalleryItem[] = STATIC_GALLERY,
+): GalleryItem[] {
+  const seen = new Set<string>();
+  const merged: GalleryItem[] = [];
+
+  for (const item of [...remote, ...local]) {
+    const key = galleryItemKey(item.image_url || "");
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    merged.push(item);
+  }
+
+  return merged;
+}
 
 export async function getGalleryItems(filters?: {
   category?: WorkshopCategory | "All";
@@ -11,7 +34,7 @@ export async function getGalleryItems(filters?: {
 }): Promise<GalleryItem[]> {
   await connection();
 
-  let items: GalleryItem[] = DEMO_GALLERY;
+  let items: GalleryItem[] = STATIC_GALLERY;
 
   if (isSupabaseConfigured()) {
     const supabase = await tryCreateClient();
@@ -21,8 +44,8 @@ export async function getGalleryItems(filters?: {
         .select("*")
         .order("year", { ascending: false })
         .order("created_at", { ascending: false });
-      if (!error && data && data.length > 0) {
-        items = data as GalleryItem[];
+      if (!error && data) {
+        items = mergeGalleryItems(data as GalleryItem[], STATIC_GALLERY);
       }
     }
   }

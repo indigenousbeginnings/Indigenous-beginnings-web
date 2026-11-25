@@ -7,8 +7,14 @@ import {
   type WorkshopCategory,
 } from "@/lib/constants";
 import type { GalleryItem } from "@/lib/types";
+import { galleryImageSrc } from "@/lib/gallery-url";
 import { cn } from "@/lib/utils";
 import { Modal } from "@/components/ui/Modal";
+
+function galleryAlt(item: GalleryItem) {
+  const caption = item.caption?.trim();
+  return caption || item.title;
+}
 
 type CategoryFilter = "All" | WorkshopCategory;
 type YearFilter = "All" | number;
@@ -85,8 +91,10 @@ export function GalleryClient({ items }: Props) {
                 <div className="relative aspect-[4/3] w-full bg-sand">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={item.image_url}
-                    alt={item.title}
+                    src={galleryImageSrc(item.image_url)}
+                    alt={galleryAlt(item)}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
                   />
                 </div>
@@ -113,8 +121,8 @@ export function GalleryClient({ items }: Props) {
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-sand">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={active.image_url}
-                alt={active.title}
+                src={galleryImageSrc(active.image_url)}
+                alt={galleryAlt(active)}
                 className="h-full w-full object-contain"
               />
             </div>
