@@ -14,8 +14,6 @@ export const WORKSHOP_CATEGORIES = [
 
 export type WorkshopCategory = (typeof WORKSHOP_CATEGORIES)[number];
 
-export const GALLERY_YEARS = [2026, 2025, 2024, 2023, 2022, 2021] as const;
-
 export const PILLARS = [
   {
     title: "Traditional Weaving",

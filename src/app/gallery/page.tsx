@@ -6,7 +6,7 @@ import { getGalleryItems } from "@/lib/gallery";
 
 export const metadata: Metadata = {
   title: "Workshop Photo Archive",
-  description: "Photos from Indigenous Beginnings workshops, filterable by category and year.",
+  description: "Photos from Indigenous Beginnings workshops, filterable by category.",
 };
 
 export const instant = false;
