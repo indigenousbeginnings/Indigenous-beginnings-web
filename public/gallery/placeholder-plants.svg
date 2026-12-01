@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Plant medicine placeholder">
-  <rect width="800" height="600" fill="#EFE8DA"/>
-  <circle cx="400" cy="280" r="120" fill="#2F4F3E" opacity="0.15"/>
-  <path d="M400 420 C360 340 300 280 280 200 C340 240 380 300 400 360 C420 300 460 240 520 200 C500 280 440 340 400 420Z" fill="#2F4F3E" opacity="0.8"/>
-  <path d="M400 420 V140" stroke="#6E3B2E" stroke-width="10" stroke-linecap="round"/>
-  <text x="400" y="540" text-anchor="middle" fill="#6E3B2E" font-family="Georgia, serif" font-size="28">Plant Medicine</text>
-</svg>
