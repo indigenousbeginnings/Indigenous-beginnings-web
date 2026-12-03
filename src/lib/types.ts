@@ -8,8 +8,10 @@ export interface Workshop {
   description: string;
   category: WorkshopCategory;
   location: string;
-  starts_at: string;
+  /** ISO timestamp in Pacific Time context */
+  event_date: string;
   ends_at: string | null;
+  status_badge: string | null;
   /** null or 0 = Unlimited / Open Gathering */
   max_spots: number | null;
   is_published: boolean;
@@ -26,10 +28,12 @@ export interface WorkshopWithSpots extends Workshop {
 export interface Rsvp {
   id: string;
   workshop_id: string;
+  workshop_title?: string | null;
   full_name: string;
   email: string;
   phone: string | null;
   guests_count: number;
+  notes?: string | null;
   status: RsvpStatus;
   created_at: string;
 }
@@ -49,6 +53,7 @@ export interface Subscriber {
   id: string;
   email: string;
   full_name: string | null;
+  source?: string | null;
   is_active: boolean;
   unsubscribe_token: string;
   created_at: string;

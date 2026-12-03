@@ -1,6 +1,7 @@
 "use server";
 
 import { z } from "zod";
+import { sendRsvpNotification } from "@/lib/email";
 import { createServiceClient } from "@/lib/supabase/server";
 import { getWorkshopById } from "@/lib/workshops";
 import { isSupabaseConfigured, isUnlimitedSpots } from "@/lib/utils";
@@ -11,9 +12,11 @@ const schema = z.object({
   full_name: z.string().trim().min(2, "Please enter your full name."),
   email: z.string().email("Please enter a valid email."),
   phone: z.string().trim().optional(),
+  notes: z.string().trim().optional(),
   guests_count: z.coerce.number().int().min(1).max(4),
 });
 
+/** Prefer `/api/rsvp` from the client; kept for compatibility. */
 export async function submitRsvp(
   _prev: ActionResult | null,
   formData: FormData,
@@ -23,6 +26,7 @@ export async function submitRsvp(
     full_name: formData.get("full_name"),
     email: formData.get("email"),
     phone: formData.get("phone") || undefined,
+    notes: formData.get("notes") || undefined,
     guests_count: formData.get("guests_count"),
   });
 
@@ -45,6 +49,14 @@ export async function submitRsvp(
       : "waitlist";
 
   if (!isSupabaseConfigured() || parsed.data.workshop_id.startsWith("demo-")) {
+    await sendRsvpNotification({
+      workshopTitle: workshop.title,
+      fullName: parsed.data.full_name,
+      email: parsed.data.email,
+      phone: parsed.data.phone,
+      guestsCount: parsed.data.guests_count,
+      notes: parsed.data.notes,
+    });
     return {
       success: true,
       message:
@@ -60,9 +72,8 @@ export async function submitRsvp(
 
     let finalStatus: "confirmed" | "waitlist" = "confirmed";
     if (!unlimited) {
-      // Re-check spots under service role
       const { data: confirmed } = await supabase
-        .from("rsvps")
+        .from("workshop_rsvps")
         .select("guests_count")
         .eq("workshop_id", workshop.id)
         .eq("status", "confirmed");
@@ -76,18 +87,29 @@ export async function submitRsvp(
         remaining >= parsed.data.guests_count ? "confirmed" : "waitlist";
     }
 
-    const { error } = await supabase.from("rsvps").insert({
+    const { error } = await supabase.from("workshop_rsvps").insert({
       workshop_id: workshop.id,
+      workshop_title: workshop.title,
       full_name: parsed.data.full_name,
       email: parsed.data.email.toLowerCase(),
       phone: parsed.data.phone || null,
       guests_count: parsed.data.guests_count,
+      notes: parsed.data.notes || null,
       status: finalStatus,
     });
 
     if (error) {
       return { success: false, message: error.message };
     }
+
+    await sendRsvpNotification({
+      workshopTitle: workshop.title,
+      fullName: parsed.data.full_name,
+      email: parsed.data.email,
+      phone: parsed.data.phone,
+      guestsCount: parsed.data.guests_count,
+      notes: parsed.data.notes,
+    });
 
     return {
       success: true,

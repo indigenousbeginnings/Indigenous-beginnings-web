@@ -1,6 +1,7 @@
 "use server";
 
 import { z } from "zod";
+import { sendListservNotification } from "@/lib/email";
 import { createServiceClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/utils";
 import type { ActionResult } from "@/lib/types";
@@ -10,6 +11,7 @@ const schema = z.object({
   full_name: z.string().trim().optional(),
 });
 
+/** Prefer `/api/listserv` from the client; kept for compatibility. */
 export async function subscribeToListserv(
   _prev: ActionResult | null,
   formData: FormData,
@@ -36,18 +38,30 @@ export async function subscribeToListserv(
 
   try {
     const supabase = createServiceClient();
-    const { error } = await supabase.from("subscribers").upsert(
+    const { error } = await supabase.from("listserv_subscribers").upsert(
       {
         email: parsed.data.email.toLowerCase(),
         full_name: parsed.data.full_name || null,
+        source: "website",
         is_active: true,
       },
       { onConflict: "email" },
     );
 
     if (error) {
+      if (error.code === "23505" || /duplicate|unique/i.test(error.message)) {
+        return {
+          success: true,
+          message: "You’re already on the workshop listserv. Welcome back!",
+        };
+      }
       return { success: false, message: error.message };
     }
+
+    await sendListservNotification({
+      email: parsed.data.email.toLowerCase(),
+      source: "website",
+    });
 
     return {
       success: true,
@@ -76,7 +90,7 @@ export async function unsubscribeByToken(token: string): Promise<ActionResult> {
   try {
     const supabase = createServiceClient();
     const { data, error } = await supabase
-      .from("subscribers")
+      .from("listserv_subscribers")
       .update({ is_active: false })
       .eq("unsubscribe_token", token)
       .select("id")

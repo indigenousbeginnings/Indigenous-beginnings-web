@@ -1,4 +1,7 @@
-import { format, parseISO } from "date-fns";
+import { formatInTimeZone } from "date-fns-tz";
+import { parseISO } from "date-fns";
+
+const PACIFIC = "America/Los_Angeles";
 
 export function cn(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
@@ -6,7 +9,7 @@ export function cn(...classes: Array<string | false | null | undefined>) {
 
 export function formatWorkshopDate(iso: string) {
   try {
-    return format(parseISO(iso), "EEEE, MMMM d, yyyy");
+    return formatInTimeZone(parseISO(iso), PACIFIC, "EEEE, MMMM d, yyyy");
   } catch {
     return iso;
   }
@@ -14,15 +17,15 @@ export function formatWorkshopDate(iso: string) {
 
 export function formatWorkshopTime(iso: string) {
   try {
-    return format(parseISO(iso), "h:mm a");
+    return formatInTimeZone(parseISO(iso), PACIFIC, "h:mm a");
   } catch {
     return "";
   }
 }
 
-export function formatWorkshopRange(startsAt: string, endsAt: string | null) {
-  const date = formatWorkshopDate(startsAt);
-  const start = formatWorkshopTime(startsAt);
+export function formatWorkshopRange(eventDate: string, endsAt: string | null) {
+  const date = formatWorkshopDate(eventDate);
+  const start = formatWorkshopTime(eventDate);
   if (!endsAt) return `${date} · ${start}`;
   return `${date} · ${start} – ${formatWorkshopTime(endsAt)}`;
 }
@@ -68,4 +71,13 @@ export function siteUrl() {
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
     "http://localhost:3000"
   );
+}
+
+export function openGatheringBadge(workshop: {
+  status_badge?: string | null;
+  max_spots?: number | null;
+}) {
+  if (workshop.status_badge?.trim()) return workshop.status_badge.trim();
+  if (isUnlimitedSpots(workshop.max_spots)) return "Open Gathering — All Welcome";
+  return null;
 }
