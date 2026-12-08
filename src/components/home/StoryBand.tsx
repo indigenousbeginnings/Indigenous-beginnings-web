@@ -24,10 +24,7 @@ export function StoryBand() {
             homelands through stewardship and intergenerational learning.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button
-              href="/about"
-              className="bg-white text-cedar hover:bg-sand hover:text-cedar-deep"
-            >
+            <Button href="/about" variant="light">
               About Our Story
             </Button>
             <Button href="/gallery" variant="outline">

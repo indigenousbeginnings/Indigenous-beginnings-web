@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import type { ComponentProps, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "outline" | "danger";
+type Variant = "primary" | "secondary" | "ghost" | "outline" | "light" | "danger";
 
 const variants: Record<Variant, string> = {
   primary:
@@ -13,6 +13,8 @@ const variants: Record<Variant, string> = {
     "bg-transparent text-charcoal border border-line hover:border-cedar hover:text-cedar",
   outline:
     "bg-transparent text-white border-2 border-white hover:bg-white/15 focus-visible:outline-white",
+  light:
+    "bg-white text-cedar hover:bg-sand focus-visible:outline-white shadow-sm",
   danger: "bg-danger text-parchment hover:opacity-90",
 };
 
