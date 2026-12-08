@@ -3,10 +3,14 @@
 :root {
   --parchment: #f7f3eb;
   --sand: #efe8da;
+  --cream: #faf7f1;
   --cedar: #6e3b2e;
   --cedar-deep: #5a2f25;
+  --ochre: #a65d3b;
   --moss: #2f4f3e;
   --moss-soft: #3d6550;
+  --forest: #18362a;
+  --forest-mid: #1b3b2b;
   --charcoal: #1f1e1c;
   --muted: #5c574e;
   --line: #d9d0bf;
@@ -21,10 +25,14 @@
   --color-foreground: var(--foreground);
   --color-parchment: var(--parchment);
   --color-sand: var(--sand);
+  --color-cream: var(--cream);
   --color-cedar: var(--cedar);
   --color-cedar-deep: var(--cedar-deep);
+  --color-ochre: var(--ochre);
   --color-moss: var(--moss);
   --color-moss-soft: var(--moss-soft);
+  --color-forest: var(--forest);
+  --color-forest-mid: var(--forest-mid);
   --color-charcoal: var(--charcoal);
   --color-muted: var(--muted);
   --color-line: var(--line);

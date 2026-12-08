@@ -5,13 +5,25 @@ type Props = ComponentProps<"input"> & {
   label: string;
   hint?: string;
   error?: string;
+  labelClassName?: string;
 };
 
-export function Input({ label, hint, error, className, id, ...props }: Props) {
+export function Input({
+  label,
+  hint,
+  error,
+  className,
+  labelClassName,
+  id,
+  ...props
+}: Props) {
   const inputId = id || props.name || label.replace(/\s+/g, "-").toLowerCase();
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={inputId} className="text-base font-semibold text-charcoal">
+      <label
+        htmlFor={inputId}
+        className={cn("text-base font-semibold text-charcoal", labelClassName)}
+      >
         {label}
         {props.required ? (
           <span className="text-cedar" aria-hidden="true">

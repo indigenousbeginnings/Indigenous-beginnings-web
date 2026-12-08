@@ -16,22 +16,28 @@ export type WorkshopCategory = (typeof WORKSHOP_CATEGORIES)[number];
 
 export const PILLARS = [
   {
-    title: "Traditional Weaving",
+    title: "Weaving & Cedar Arts",
     description:
-      "Cedar bark, cedar rose, and Coast Salish wool weaving with natural dyes — skills passed hand to hand.",
-    href: "/workshops?category=Weaving",
+      "Cedar bark roses, baskets, and Coast Salish wool weaving — skills passed hand to hand across generations.",
+    href: "/gallery",
+    image: "Cedar Bark Rose Workshop.jpeg",
+    cta: "Explore the Gallery",
   },
   {
-    title: "Plant Medicine & Harvesting",
+    title: "Plant Medicine & Stewardship",
     description:
-      "Stinging nettle, plants, mushrooms, and berries — respectful harvest and medicine-making with culture bearers.",
-    href: "/workshops?category=Plant%20Medicine",
+      "Respectful harvest and medicine-making with culture bearers — rooted in place and seasonal knowledge.",
+    href: "/workshops",
+    image: "foraging.jpeg",
+    cta: "See Workshops",
   },
   {
-    title: "Traditional Foods & Stewardship",
+    title: "Traditional Foods & Harvesting",
     description:
-      "Salmon smoking and intergenerational food ways that care for land, water, and community.",
-    href: "/workshops?category=Traditional%20Foods",
+      "Fishing nets, harvest practices, and food ways that care for land, water, and community.",
+    href: "/workshops",
+    image: "Traditional Fishing Net Construction.jpg",
+    cta: "Join a Gathering",
   },
 ] as const;
 

@@ -21,15 +21,18 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-parchment/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 bg-forest shadow-md shadow-forest/20">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link
           href="/"
-          className="flex min-h-12 items-center rounded-md focus-visible:outline-none"
+          className="flex min-h-12 items-center gap-3 rounded-md focus-visible:outline-none focus-visible:outline-white"
           onClick={() => setOpen(false)}
           aria-label={SITE_NAME}
         >
-          <DragonflyEmblem className="h-14 w-14 sm:h-16 sm:w-16" priority />
+          <DragonflyEmblem className="h-12 w-12 sm:h-14 sm:w-14" priority />
+          <span className="font-display text-lg leading-tight text-white sm:text-xl">
+            {SITE_NAME}
+          </span>
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
@@ -43,10 +46,10 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "tap-target inline-flex items-center rounded-md px-3 text-base font-medium transition-colors",
+                  "tap-target inline-flex items-center rounded-full px-3 text-base font-medium transition-colors",
                   active
-                    ? "bg-sand text-cedar"
-                    : "text-charcoal hover:bg-sand/80 hover:text-cedar",
+                    ? "bg-white/15 text-white"
+                    : "text-white/85 hover:bg-white/10 hover:text-white",
                 )}
                 aria-current={active ? "page" : undefined}
               >
@@ -58,7 +61,7 @@ export function Header() {
 
         <button
           type="button"
-          className="tap-target inline-flex items-center justify-center rounded-md border border-line px-3 text-base font-semibold text-charcoal lg:hidden"
+          className="tap-target inline-flex items-center justify-center rounded-full border border-white/40 px-4 text-base font-semibold text-white lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
@@ -70,7 +73,7 @@ export function Header() {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="border-t border-line bg-parchment lg:hidden"
+        className="border-t border-white/15 bg-forest-mid lg:hidden"
       >
         <nav aria-label="Mobile" className="mx-auto flex max-w-6xl flex-col px-4 py-2 sm:px-6">
           {NAV.map((item) => {
@@ -83,8 +86,8 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "tap-target flex items-center rounded-md px-3 text-lg font-medium",
-                  active ? "bg-sand text-cedar" : "text-charcoal",
+                  "tap-target flex items-center rounded-full px-3 text-lg font-medium",
+                  active ? "bg-white/15 text-white" : "text-white/90",
                 )}
                 aria-current={active ? "page" : undefined}
                 onClick={() => setOpen(false)}
