@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { cn } from "@/lib/utils";
 
 type FormState =
   | { status: "idle" }
@@ -10,8 +11,14 @@ type FormState =
   | { status: "success"; message: string }
   | { status: "error"; message: string };
 
-export function ListservForm({ compact = false }: { compact?: boolean }) {
+type Props = {
+  compact?: boolean;
+  tone?: "light" | "dark";
+};
+
+export function ListservForm({ compact = false, tone = "light" }: Props) {
   const [state, setState] = useState<FormState>({ status: "idle" });
+  const onDark = tone === "dark";
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -26,7 +33,7 @@ export function ListservForm({ compact = false }: { compact?: boolean }) {
         body: JSON.stringify({
           email: formData.get("email"),
           full_name: formData.get("full_name") || undefined,
-          source: compact ? "home-compact" : "website",
+          source: compact ? "home-compact" : onDark ? "footer" : "website",
         }),
       });
       const data = (await res.json()) as { success: boolean; message: string };
@@ -47,25 +54,54 @@ export function ListservForm({ compact = false }: { compact?: boolean }) {
     }
   }
 
-  if (compact) {
+  if (compact || onDark) {
     return (
-      <form onSubmit={onSubmit} className="flex w-full flex-col gap-3 sm:flex-row sm:items-end">
+      <form
+        onSubmit={onSubmit}
+        className={cn(
+          "flex w-full flex-col gap-3",
+          compact && !onDark && "sm:flex-row sm:items-end",
+        )}
+      >
         <div className="flex-1">
           <Input
-            label="Email for workshop updates"
+            label={onDark ? "Email" : "Email for workshop updates"}
             name="email"
             type="email"
             required
             autoComplete="email"
             placeholder="you@example.com"
+            className={
+              onDark
+                ? "border-white/30 bg-white/95 text-charcoal placeholder:text-muted/70"
+                : undefined
+            }
+            labelClassName={onDark ? "text-white" : undefined}
           />
         </div>
-        <Button type="submit" disabled={state.status === "loading"} className="sm:mb-0.5">
+        <Button
+          type="submit"
+          disabled={state.status === "loading"}
+          className={cn(
+            onDark
+              ? "bg-ochre text-white hover:bg-cedar"
+              : "sm:mb-0.5",
+          )}
+        >
           {state.status === "loading" ? "Joining…" : "Join listserv"}
         </Button>
         {state.status === "success" || state.status === "error" ? (
           <p
-            className={`basis-full text-sm ${state.status === "success" ? "text-moss" : "text-danger"}`}
+            className={cn(
+              "basis-full text-sm",
+              state.status === "success"
+                ? onDark
+                  ? "text-sand"
+                  : "text-moss"
+                : onDark
+                  ? "text-orange-200"
+                  : "text-danger",
+            )}
             role="status"
           >
             {state.message}

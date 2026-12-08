@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import type { ComponentProps, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "danger";
+type Variant = "primary" | "secondary" | "ghost" | "outline" | "light" | "danger";
 
 const variants: Record<Variant, string> = {
   primary:
@@ -11,6 +11,10 @@ const variants: Record<Variant, string> = {
     "bg-moss text-parchment hover:bg-moss-soft focus-visible:outline-moss shadow-sm",
   ghost:
     "bg-transparent text-charcoal border border-line hover:border-cedar hover:text-cedar",
+  outline:
+    "bg-transparent text-white border-2 border-white hover:bg-white/15 focus-visible:outline-white",
+  light:
+    "bg-white text-cedar hover:bg-sand focus-visible:outline-white shadow-sm",
   danger: "bg-danger text-parchment hover:opacity-90",
 };
 
@@ -36,7 +40,7 @@ export function Button({
   ...props
 }: ButtonAsButton | ButtonAsLink) {
   const classes = cn(
-    "tap-target inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60",
+    "tap-target inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60",
     variants[variant],
     className,
   );
