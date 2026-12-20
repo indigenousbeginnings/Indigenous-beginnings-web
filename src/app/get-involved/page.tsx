@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
 import {
   DONATION_FALLBACK,
-  HOME,
+  GET_INVOLVED,
   SALMON_CIRCLE,
   SALMON_CIRCLE_NOTE,
 } from "@/lib/content";
@@ -10,7 +10,7 @@ import { donationPlatformUrl, SHOW_SUPPORTERS } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Get Involved",
-  description: HOME.supportBody,
+  description: GET_INVOLVED.support[0],
 };
 
 export default function GetInvolvedPage() {
@@ -24,7 +24,13 @@ export default function GetInvolvedPage() {
         <h2 id="support-our-work-heading" className="font-display text-3xl text-charcoal">
           Support Our Work
         </h2>
-        <p className="mt-4 text-lg text-charcoal">{HOME.supportBody}</p>
+        <div className="mt-4 space-y-4">
+          {GET_INVOLVED.support.map((paragraph) => (
+            <p key={paragraph} className="text-lg text-charcoal">
+              {paragraph}
+            </p>
+          ))}
+        </div>
       </section>
 
       <section
@@ -35,6 +41,13 @@ export default function GetInvolvedPage() {
         <h2 id="salmon-circle-heading" className="font-display text-3xl text-charcoal">
           The Salmon Circle: Supporting Every Stage of Growth
         </h2>
+        <div className="mt-4 space-y-4">
+          {GET_INVOLVED.salmonCircle.map((paragraph) => (
+            <p key={paragraph} className="text-lg text-charcoal">
+              {paragraph}
+            </p>
+          ))}
+        </div>
 
         {/* Reserved for future commissioned Indigenous Salmon Life Cycle artwork. */}
         <div id="salmon-circle-artwork" hidden />
@@ -96,6 +109,13 @@ export default function GetInvolvedPage() {
         <h2 id="volunteer-heading" className="font-display text-3xl text-charcoal">
           Volunteer With Us
         </h2>
+        <div className="mt-4 space-y-4">
+          {GET_INVOLVED.volunteer.map((paragraph) => (
+            <p key={paragraph} className="text-lg text-charcoal">
+              {paragraph}
+            </p>
+          ))}
+        </div>
         <Button href="/contact?reason=volunteer" className="mt-5">
           Become a Volunteer
         </Button>
@@ -105,6 +125,13 @@ export default function GetInvolvedPage() {
         <h2 id="share-knowledge-heading" className="font-display text-3xl text-charcoal">
           Share Your Knowledge
         </h2>
+        <div className="mt-4 space-y-4">
+          {GET_INVOLVED.shareKnowledge.map((paragraph) => (
+            <p key={paragraph} className="text-lg text-charcoal">
+              {paragraph}
+            </p>
+          ))}
+        </div>
         <Button href="/contact?reason=educator" className="mt-5">
           Connect With Us
         </Button>
@@ -114,6 +141,13 @@ export default function GetInvolvedPage() {
         <h2 id="partner-heading" className="font-display text-3xl text-charcoal">
           Partner With Us
         </h2>
+        <div className="mt-4 space-y-4">
+          {GET_INVOLVED.partner.map((paragraph) => (
+            <p key={paragraph} className="text-lg text-charcoal">
+              {paragraph}
+            </p>
+          ))}
+        </div>
         <Button href="/contact?reason=partner" className="mt-5">
           Explore a Partnership
         </Button>

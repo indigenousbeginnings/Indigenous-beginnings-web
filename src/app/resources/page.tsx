@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { RESOURCE_CATEGORIES } from "@/lib/content";
+import { RESOURCE_CATEGORIES, RESOURCES } from "@/lib/content";
 import { SHOW_PHOTOGRAPHY_NOTICE } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Resources",
-  description: "Resources from Indigenous Beginnings.",
+  description: RESOURCES.intro,
 };
 
 export default function ResourcesPage() {
@@ -16,11 +16,19 @@ export default function ResourcesPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
       <h1 className="font-display text-4xl text-cedar sm:text-5xl">Resources</h1>
+      <p className="mt-5 text-lg text-charcoal">{RESOURCES.intro}</p>
 
       <section className="mt-10" aria-labelledby="respecting-knowledge-heading">
         <h2 id="respecting-knowledge-heading" className="font-display text-3xl text-charcoal">
           Respecting Indigenous Knowledge
         </h2>
+        <div className="mt-4 space-y-4">
+          {RESOURCES.respectingKnowledge.map((paragraph) => (
+            <p key={paragraph} className="text-lg text-charcoal">
+              {paragraph}
+            </p>
+          ))}
+        </div>
       </section>
 
       {SHOW_PHOTOGRAPHY_NOTICE ? (
@@ -46,6 +54,7 @@ export default function ResourcesPage() {
               <h2 id={`${category.id}-heading`} className="font-display text-3xl text-charcoal">
                 {category.title}
               </h2>
+              <p className="mt-2 text-base text-charcoal">{category.definition}</p>
               <ul className="mt-4 space-y-3">
                 {category.items.map((item) => (
                   <li key={item.title} className="text-lg text-charcoal">

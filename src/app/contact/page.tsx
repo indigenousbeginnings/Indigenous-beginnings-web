@@ -3,10 +3,11 @@ import { ContactForm } from "@/components/forms/ContactForm";
 import { ListservForm } from "@/components/forms/ListservForm";
 import { SocialHandle } from "@/components/layout/SocialHandle";
 import { CONTACT_EMAIL } from "@/lib/constants";
+import { CONTACT } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact Indigenous Beginnings.",
+  description: CONTACT.intro,
 };
 
 export const instant = false;
@@ -20,7 +21,8 @@ export default async function ContactPage({ searchParams }: Props) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-      <h1 className="font-display text-4xl text-cedar sm:text-5xl">Contact</h1>
+      <h1 className="font-display text-4xl text-cedar sm:text-5xl">Contact Us</h1>
+      <p className="mt-5 max-w-3xl text-lg text-charcoal">{CONTACT.intro}</p>
 
       <div className="mt-10 grid gap-12 lg:grid-cols-2">
         <section aria-labelledby="reach-heading" className="space-y-4">
@@ -52,11 +54,9 @@ export default async function ContactPage({ searchParams }: Props) {
           className="h-fit rounded-md border border-line bg-sand/50 p-5 sm:p-6"
         >
           <h2 id="mailing-list-heading" className="font-display text-2xl text-charcoal">
-            Mailing list
+            Stay Connected
           </h2>
-          <p className="mt-2 mb-4 text-base text-charcoal">
-            Joining the mailing list is optional and separate from the contact form.
-          </p>
+          <p className="mt-2 mb-4 text-base text-charcoal">{CONTACT.stayConnected}</p>
           <ListservForm source="contact" submitLabel="Join Our Mailing List" />
         </section>
       </div>

@@ -19,7 +19,13 @@ export default function StoriesPage() {
       <h1 className="font-display text-4xl text-cedar sm:text-5xl">
         Community Impact &amp; Stories
       </h1>
-      <p className="mt-5 text-lg text-charcoal">{STORIES_INTRO}</p>
+
+      <section className="mt-10" aria-labelledby="community-impact-heading">
+        <h2 id="community-impact-heading" className="font-display text-3xl text-charcoal">
+          Community Impact
+        </h2>
+        <p className="mt-4 text-lg text-charcoal">{STORIES_INTRO}</p>
+      </section>
 
       <section className="mt-12" aria-labelledby="recent-stories-heading">
         <h2 id="recent-stories-heading" className="font-display text-3xl text-charcoal">

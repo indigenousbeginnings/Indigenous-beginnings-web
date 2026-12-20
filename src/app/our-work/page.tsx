@@ -36,7 +36,13 @@ export default function OurWorkPage() {
               <h2 id={`${area.id}-heading`} className="font-display text-3xl text-charcoal">
                 {area.title}
               </h2>
-              <p className="mt-4 text-lg text-charcoal">{area.summary}</p>
+              <div className="mt-4 space-y-4">
+                {area.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="text-lg text-charcoal">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
               <ul className="mt-5 space-y-2">
                 {area.related.map((link) => (
                   <li key={link.href}>

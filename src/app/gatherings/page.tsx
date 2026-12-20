@@ -5,7 +5,6 @@ import { PastGatheringsArchive } from "@/components/gatherings/PastGatheringsArc
 import { WorkshopCardSkeleton } from "@/components/ui/Skeleton";
 import { WorkshopList } from "@/components/workshops/WorkshopList";
 import { GATHERINGS } from "@/lib/content";
-import { CONTACT_EMAIL } from "@/lib/constants";
 import { getPastWorkshops, getUpcomingWorkshops } from "@/lib/workshops";
 
 export const metadata: Metadata = {
@@ -44,20 +43,44 @@ export default function GatheringsPage() {
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
       <h1 className="font-display text-4xl text-cedar sm:text-5xl">Gatherings</h1>
 
-      <section className="mt-10" aria-labelledby="registration-heading">
+      <section className="mt-10" aria-labelledby="join-us-heading">
+        <h2 id="join-us-heading" className="font-display text-3xl text-charcoal">
+          Join Us
+        </h2>
+        <p className="mt-4 text-lg text-charcoal">{GATHERINGS.joinUs}</p>
+      </section>
+
+      <section className="mt-10 border-t border-line pt-8" aria-labelledby="what-to-expect-heading">
+        <h2 id="what-to-expect-heading" className="font-display text-3xl text-charcoal">
+          What to Expect
+        </h2>
+        <div className="mt-4 space-y-4">
+          {GATHERINGS.whatToExpect.map((paragraph) => (
+            <p key={paragraph} className="text-lg text-charcoal">
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-10 border-t border-line pt-8" aria-labelledby="registration-heading">
         <h2 id="registration-heading" className="font-display text-3xl text-charcoal">
           Registration
         </h2>
-        <p className="mt-4 text-lg text-charcoal">
-          To register, email{" "}
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="font-semibold text-cedar underline-offset-4 hover:underline"
-          >
-            {CONTACT_EMAIL}
-          </a>
-          .
-        </p>
+        <div className="mt-4 space-y-4">
+          {GATHERINGS.registration.map((paragraph) => (
+            <p key={paragraph} className="text-lg text-charcoal">
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-10 border-t border-line pt-8" aria-labelledby="what-to-bring-heading">
+        <h2 id="what-to-bring-heading" className="font-display text-3xl text-charcoal">
+          What to Bring
+        </h2>
+        <p className="mt-4 text-lg text-charcoal">{GATHERINGS.whatToBring}</p>
       </section>
 
       <section className="mt-12 border-t border-line pt-10" aria-labelledby="upcoming-gatherings-heading">

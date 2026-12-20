@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { ABOUT, HOME } from "@/lib/content";
+import { ABOUT } from "@/lib/content";
 import { SHOW_BOARD_PROFILES } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: HOME.whoWeAre,
+  description: ABOUT.mission,
 };
 
 export default function AboutPage() {
@@ -16,17 +16,38 @@ export default function AboutPage() {
         <h2 id="our-story-heading" className="font-display text-3xl text-charcoal">
           Our Story
         </h2>
-        <p className="mt-4 text-lg text-charcoal">{HOME.whoWeAre}</p>
+        <div className="mt-4 space-y-4">
+          {ABOUT.story.map((paragraph) => (
+            <p key={paragraph} className="text-lg text-charcoal">
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-10 border-t border-line pt-8" aria-labelledby="our-mission-heading">
+        <h2 id="our-mission-heading" className="font-display text-3xl text-charcoal">
+          Our Mission
+        </h2>
+        <p className="mt-4 text-lg text-charcoal">{ABOUT.mission}</p>
+      </section>
+
+      <section className="mt-10 border-t border-line pt-8" aria-labelledby="our-vision-heading">
+        <h2 id="our-vision-heading" className="font-display text-3xl text-charcoal">
+          Our Vision
+        </h2>
+        <p className="mt-4 text-lg text-charcoal">{ABOUT.vision}</p>
       </section>
 
       <section className="mt-10 border-t border-line pt-8" aria-labelledby="our-values-heading">
         <h2 id="our-values-heading" className="font-display text-3xl text-charcoal">
           Our Values
         </h2>
-        <ul className="mt-5 space-y-3">
+        <ul className="mt-5 space-y-5">
           {ABOUT.values.map((value) => (
-            <li key={value} className="border-l-4 border-cedar pl-4 text-lg text-charcoal">
-              {value}
+            <li key={value.title} className="border-l-4 border-cedar pl-4">
+              <h3 className="font-display text-2xl text-charcoal">{value.title}</h3>
+              <p className="mt-2 text-lg text-charcoal">{value.body}</p>
             </li>
           ))}
         </ul>
@@ -36,12 +57,13 @@ export default function AboutPage() {
         <h2 id="founder-heading" className="font-display text-3xl text-charcoal">
           Meet Our Founder
         </h2>
-        <p className="mt-4 text-lg font-semibold text-charcoal">{ABOUT.founderName}</p>
-        <ul className="mt-3 space-y-2 text-lg text-charcoal">
-          {ABOUT.founderDetails.map((detail) => (
-            <li key={detail}>{detail}</li>
+        <div className="mt-4 space-y-4">
+          {ABOUT.founder.map((paragraph) => (
+            <p key={paragraph} className="text-lg text-charcoal">
+              {paragraph}
+            </p>
           ))}
-        </ul>
+        </div>
       </section>
 
       {SHOW_BOARD_PROFILES ? (
