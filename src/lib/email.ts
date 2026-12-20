@@ -146,7 +146,7 @@ export async function sendWorkshopListservEmail(input: {
 
   for (const recipient of input.recipients) {
     const unsub = `${base}/unsubscribe?token=${recipient.unsubscribe_token}`;
-    const rsvp = `${base}/workshops?highlight=${input.workshop.id}`;
+    const rsvp = `${base}/gatherings?highlight=${input.workshop.id}`;
     const { error } = await resend.emails.send({
       from: fromAddress(),
       to: recipient.email,

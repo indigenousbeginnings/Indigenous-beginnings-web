@@ -68,7 +68,7 @@ export async function POST(request: Request) {
         return NextResponse.json(
           {
             success: true,
-            message: "You’re already on the workshop listserv. Welcome back!",
+            message: "You’re already on the mailing list. Welcome back!",
           },
           { status: 200 },
         );
@@ -94,7 +94,7 @@ export async function POST(request: Request) {
   return NextResponse.json(
     {
       success: true,
-      message: "You’re on the workshop listserv. We’ll be in touch.",
+      message: "You’re on the mailing list. We’ll be in touch.",
     },
     { status: 200 },
   );

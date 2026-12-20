@@ -9,7 +9,7 @@ export function getDemoWorkshops(): Workshop[] {
       id: "demo-alder-1",
       title: "Alder Cone Gathering",
       description:
-        "Join Indigenous Beginnings for a community gathering to harvest alder cones for traditional natural dyeing and plant stewardship. Tentative date and time—RSVP to receive updates.",
+        "During our December 11 gathering, participants learned foundational wool weaving techniques while creating their own headbands. The gathering also introduced red alder identification and natural dyeing through plant specimens, including branches, cones and catkins, and educational activities.",
       category: "Plant Medicine",
       location: "Nooksack Market Center",
       event_date: "2026-12-11T12:30:00-08:00",

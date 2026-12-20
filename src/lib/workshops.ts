@@ -1,9 +1,12 @@
 import { connection } from "next/server";
+import { formatInTimeZone, fromZonedTime } from "date-fns-tz";
 import { getDemoWorkshops, withDemoSpots } from "./demo-data";
 import { tryCreateClient, createServiceClient } from "./supabase/server";
 import { isSupabaseConfigured, isUnlimitedSpots } from "./utils";
 import type { Rsvp, Workshop, WorkshopWithSpots } from "./types";
 import type { WorkshopCategory } from "./constants";
+
+const PACIFIC = "America/Los_Angeles";
 
 function normalizeWorkshop(row: Record<string, unknown>): Workshop {
   const eventDate =
@@ -42,51 +45,85 @@ function computeSpots(
   };
 }
 
-export async function getUpcomingWorkshops(limit?: number): Promise<WorkshopWithSpots[]> {
-  await connection();
+/** Start of the current calendar day in Pacific Time, as an ISO timestamp. */
+export function startOfTodayPacificIso(now = new Date()): string {
+  const day = formatInTimeZone(now, PACIFIC, "yyyy-MM-dd");
+  return fromZonedTime(`${day}T00:00:00`, PACIFIC).toISOString();
+}
 
-  if (!isSupabaseConfigured()) {
-    const demos = withDemoSpots(getDemoWorkshops()).sort(
-      (a, b) => +new Date(a.event_date) - +new Date(b.event_date),
-    );
-    return typeof limit === "number" ? demos.slice(0, limit) : demos;
+function isUpcoming(eventDate: string, startIso: string) {
+  return +new Date(eventDate) >= +new Date(startIso);
+}
+
+async function attachSpots(workshops: Workshop[]): Promise<WorkshopWithSpots[]> {
+  if (workshops.length === 0) return [];
+
+  const ids = workshops.map((w) => w.id).filter((id) => !id.startsWith("demo-"));
+  if (!isSupabaseConfigured() || ids.length === 0) {
+    return withDemoSpots(workshops);
   }
 
   const supabase = await tryCreateClient();
-  if (!supabase) return withDemoSpots(getDemoWorkshops());
+  if (!supabase) return withDemoSpots(workshops);
 
-  const now = new Date().toISOString();
+  const { data: rsvps } = await supabase
+    .from("workshop_rsvps")
+    .select("workshop_id, guests_count, status")
+    .in("workshop_id", ids)
+    .eq("status", "confirmed");
+
+  return workshops.map((workshop) =>
+    computeSpots(workshop, (rsvps as Rsvp[]) || []),
+  );
+}
+
+async function loadPublishedWorkshops(): Promise<Workshop[] | null> {
+  if (!isSupabaseConfigured()) {
+    return getDemoWorkshops();
+  }
+
+  const supabase = await tryCreateClient();
+  if (!supabase) return getDemoWorkshops();
+
   const { data: workshops, error } = await supabase
     .from("workshops")
     .select("*")
     .eq("is_published", true)
-    .gte("event_date", now)
     .order("event_date", { ascending: true });
 
   if (error || !workshops) {
     console.error(error);
-    return withDemoSpots(getDemoWorkshops());
+    return null;
   }
 
-  // Graceful fallback before SQL seeding so the UI never shows an empty calendar
-  if (workshops.length === 0) {
-    return withDemoSpots(getDemoWorkshops()).slice(
-      0,
-      typeof limit === "number" ? limit : undefined,
-    );
-  }
+  return (workshops as Record<string, unknown>[]).map(normalizeWorkshop);
+}
 
-  const ids = workshops.map((w) => w.id);
-  const { data: rsvps } = await supabase
-    .from("workshop_rsvps")
-    .select("workshop_id, guests_count, status")
-    .in("workshop_id", ids.length ? ids : ["00000000-0000-0000-0000-000000000000"])
-    .eq("status", "confirmed");
+export async function getUpcomingWorkshops(limit?: number): Promise<WorkshopWithSpots[]> {
+  await connection();
+  const startIso = startOfTodayPacificIso();
+  const published = await loadPublishedWorkshops();
+  if (!published) return [];
 
-  const withSpots = (workshops as Record<string, unknown>[]).map((row) =>
-    computeSpots(normalizeWorkshop(row), (rsvps as Rsvp[]) || []),
-  );
+  const upcoming = published
+    .filter((workshop) => isUpcoming(workshop.event_date, startIso))
+    .sort((a, b) => +new Date(a.event_date) - +new Date(b.event_date));
+
+  const withSpots = await attachSpots(upcoming);
   return typeof limit === "number" ? withSpots.slice(0, limit) : withSpots;
+}
+
+export async function getPastWorkshops(): Promise<WorkshopWithSpots[]> {
+  await connection();
+  const startIso = startOfTodayPacificIso();
+  const published = await loadPublishedWorkshops();
+  if (!published) return [];
+
+  const past = published
+    .filter((workshop) => !isUpcoming(workshop.event_date, startIso))
+    .sort((a, b) => +new Date(b.event_date) - +new Date(a.event_date));
+
+  return attachSpots(past);
 }
 
 export async function getWorkshopsByCategory(
@@ -98,11 +135,14 @@ export async function getWorkshopsByCategory(
 }
 
 export async function getWorkshopById(id: string): Promise<WorkshopWithSpots | null> {
-  const all = await getUpcomingWorkshops();
-  const found = all.find((w) => w.id === id);
-  if (found) return found;
+  const upcoming = await getUpcomingWorkshops();
+  const foundUpcoming = upcoming.find((w) => w.id === id);
+  if (foundUpcoming) return foundUpcoming;
 
-  // Also allow looking up past/unpublished workshops by id for RSVP edge cases
+  const past = await getPastWorkshops();
+  const foundPast = past.find((w) => w.id === id);
+  if (foundPast) return foundPast;
+
   if (!isSupabaseConfigured() || id.startsWith("demo-")) {
     return withDemoSpots(getDemoWorkshops()).find((w) => w.id === id) ?? null;
   }

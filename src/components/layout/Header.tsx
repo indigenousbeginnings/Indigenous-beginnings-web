@@ -4,17 +4,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { DragonflyEmblem } from "@/components/brand/DragonflyEmblem";
+import { NAV_ITEMS } from "@/lib/content";
 import { SITE_NAME } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
-const NAV = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/workshops", label: "Workshops" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/donate", label: "Donate" },
-  { href: "/contact", label: "Contact" },
-];
+function isActive(pathname: string, href: string) {
+  const path = href.split("#")[0] || "/";
+  if (path === "/") return pathname === "/";
+  if (href.includes("#")) return false;
+  return pathname === path || pathname.startsWith(`${path}/`);
+}
 
 export function Header() {
   const pathname = usePathname();
@@ -22,34 +21,31 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-forest shadow-md shadow-forest/20">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link
           href="/"
-          className="flex min-h-12 items-center gap-3 rounded-md focus-visible:outline-none focus-visible:outline-white"
+          className="flex min-h-12 shrink-0 items-center gap-2 rounded-md focus-visible:outline-none focus-visible:outline-white"
           onClick={() => setOpen(false)}
           aria-label={SITE_NAME}
         >
-          <DragonflyEmblem className="h-12 w-12 sm:h-14 sm:w-14" priority />
-          <span className="font-display text-lg leading-tight text-white sm:text-xl">
+          <DragonflyEmblem className="h-11 w-11 sm:h-12 sm:w-12" priority />
+          <span className="hidden font-display text-base leading-tight text-white xl:inline 2xl:text-lg">
             {SITE_NAME}
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
-          {NAV.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+        <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
+          {NAV_ITEMS.map((item) => {
+            const active = isActive(pathname, item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "tap-target inline-flex items-center rounded-full px-3 text-base font-medium transition-colors",
+                  "tap-target inline-flex items-center whitespace-nowrap rounded-full px-2 text-sm font-medium transition-colors xl:px-2.5 xl:text-[0.95rem]",
                   active
                     ? "bg-white/15 text-white"
-                    : "text-white/85 hover:bg-white/10 hover:text-white",
+                    : "text-white/90 hover:bg-white/10 hover:text-white",
                 )}
                 aria-current={active ? "page" : undefined}
               >
@@ -76,11 +72,8 @@ export function Header() {
         className="border-t border-white/15 bg-forest-mid lg:hidden"
       >
         <nav aria-label="Mobile" className="mx-auto flex max-w-6xl flex-col px-4 py-2 sm:px-6">
-          {NAV.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+          {NAV_ITEMS.map((item) => {
+            const active = isActive(pathname, item.href);
             return (
               <Link
                 key={item.href}
@@ -92,7 +85,7 @@ export function Header() {
                 aria-current={active ? "page" : undefined}
                 onClick={() => setOpen(false)}
               >
-                {item.label}
+                {item.mobileLabel}
               </Link>
             );
           })}

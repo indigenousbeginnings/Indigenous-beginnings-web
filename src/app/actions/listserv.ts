@@ -52,7 +52,7 @@ export async function subscribeToListserv(
       if (error.code === "23505" || /duplicate|unique/i.test(error.message)) {
         return {
           success: true,
-          message: "You’re already on the workshop listserv. Welcome back!",
+          message: "You’re already on the mailing list. Welcome back!",
         };
       }
       return { success: false, message: error.message };
@@ -65,7 +65,7 @@ export async function subscribeToListserv(
 
     return {
       success: true,
-      message: "You’re on the workshop listserv. We’ll be in touch.",
+      message: "You’re on the mailing list. We’ll be in touch.",
     };
   } catch (e) {
     return {
@@ -105,7 +105,7 @@ export async function unsubscribeByToken(token: string): Promise<ActionResult> {
     }
     return {
       success: true,
-      message: "You’ve been unsubscribed from the workshop listserv.",
+      message: "You’ve been unsubscribed from the mailing list.",
     };
   } catch (e) {
     return {

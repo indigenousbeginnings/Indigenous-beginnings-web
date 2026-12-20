@@ -99,6 +99,7 @@ export async function saveWorkshop(
   }
 
   revalidatePath("/workshops");
+  revalidatePath("/gatherings");
   revalidatePath("/");
   revalidatePath("/admin");
   return { success: true, message: "Workshop saved." };
@@ -114,6 +115,7 @@ export async function deleteWorkshop(id: string): Promise<ActionResult> {
   if (error) return { success: false, message: error.message };
 
   revalidatePath("/workshops");
+  revalidatePath("/gatherings");
   revalidatePath("/");
   revalidatePath("/admin");
   return { success: true, message: "Workshop deleted." };
@@ -216,6 +218,9 @@ export async function insertGalleryItem(input: {
   if (error) return { success: false, message: error.message };
 
   revalidatePath("/gallery");
+  revalidatePath("/our-work");
+  revalidatePath("/stories");
+  revalidatePath("/");
   revalidatePath("/admin");
   return { success: true, message: "Photo added to gallery." };
 }

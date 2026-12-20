@@ -14,9 +14,16 @@ type FormState =
 type Props = {
   compact?: boolean;
   tone?: "light" | "dark";
+  source?: string;
+  submitLabel?: string;
 };
 
-export function ListservForm({ compact = false, tone = "light" }: Props) {
+export function ListservForm({
+  compact = false,
+  tone = "light",
+  source,
+  submitLabel = "Join Our Mailing List",
+}: Props) {
   const [state, setState] = useState<FormState>({ status: "idle" });
   const onDark = tone === "dark";
 
@@ -33,7 +40,7 @@ export function ListservForm({ compact = false, tone = "light" }: Props) {
         body: JSON.stringify({
           email: formData.get("email"),
           full_name: formData.get("full_name") || undefined,
-          source: compact ? "home-compact" : onDark ? "footer" : "website",
+          source: source || (compact ? "home-compact" : onDark ? "footer" : "website"),
         }),
       });
       const data = (await res.json()) as { success: boolean; message: string };
@@ -65,7 +72,7 @@ export function ListservForm({ compact = false, tone = "light" }: Props) {
       >
         <div className="flex-1">
           <Input
-            label={onDark ? "Email" : "Email for workshop updates"}
+            label="Email"
             name="email"
             type="email"
             required
@@ -82,13 +89,9 @@ export function ListservForm({ compact = false, tone = "light" }: Props) {
         <Button
           type="submit"
           disabled={state.status === "loading"}
-          className={cn(
-            onDark
-              ? "bg-ochre text-white hover:bg-cedar"
-              : "sm:mb-0.5",
-          )}
+          className={cn(onDark ? "bg-ochre text-white hover:bg-cedar" : "sm:mb-0.5")}
         >
-          {state.status === "loading" ? "Joining…" : "Join listserv"}
+          {state.status === "loading" ? "Joining…" : submitLabel}
         </Button>
         {state.status === "success" || state.status === "error" ? (
           <p
@@ -123,7 +126,7 @@ export function ListservForm({ compact = false, tone = "light" }: Props) {
         placeholder="you@example.com"
       />
       <Button type="submit" disabled={state.status === "loading"}>
-        {state.status === "loading" ? "Joining…" : "Join Our Workshop Listserv"}
+        {state.status === "loading" ? "Joining…" : submitLabel}
       </Button>
       {state.status === "success" || state.status === "error" ? (
         <p

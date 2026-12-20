@@ -7,6 +7,8 @@ import { isSupabaseConfigured } from "@/lib/utils";
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name."),
   email: z.string().email("Please enter a valid email."),
+  organization: z.string().trim().optional(),
+  reason: z.string().trim().optional(),
   subject: z.string().trim().optional(),
   message: z.string().trim().min(10, "Please share a bit more in your message."),
   phone: z.string().trim().optional(),
@@ -34,7 +36,16 @@ export async function POST(request: Request) {
     );
   }
 
-  const { name, email, subject, message, phone } = parsed.data;
+  const { name, email, organization, reason, subject, message, phone } = parsed.data;
+  const reasonLabel = reason?.trim() || subject?.trim();
+  const storedMessage = [
+    organization?.trim() ? `Organization: ${organization.trim()}` : null,
+    reasonLabel ? `Reason: ${reasonLabel}` : null,
+    organization?.trim() || reasonLabel ? "" : null,
+    message,
+  ]
+    .filter((line) => line !== null)
+    .join("\n");
 
   if (isSupabaseConfigured()) {
     try {
@@ -42,9 +53,7 @@ export async function POST(request: Request) {
       const { error } = await supabase.from("contact_submissions").insert({
         name,
         email: email.toLowerCase(),
-        message: subject?.trim()
-          ? `Subject: ${subject.trim()}\n\n${message}`
-          : message,
+        message: storedMessage,
       });
       if (error) {
         return NextResponse.json(
@@ -67,13 +76,12 @@ export async function POST(request: Request) {
   const emailResult = await sendContactEmail({
     name,
     email,
-    subject,
-    message,
+    subject: reasonLabel,
+    message: storedMessage,
     phone,
   });
 
   if (!emailResult.success && isSupabaseConfigured()) {
-    // Persistence succeeded; still report partial success if email is missing.
     return NextResponse.json(
       {
         success: true,
