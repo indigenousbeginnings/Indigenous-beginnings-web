@@ -1,23 +1,28 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { ListservForm } from "@/components/forms/ListservForm";
-import { CONTACT_EMAIL, SERVICE_AREAS } from "@/lib/constants";
+import { SocialHandle } from "@/components/layout/SocialHandle";
+import { CONTACT_EMAIL } from "@/lib/constants";
+import { CONTACT } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Contact & Listserv",
-  description: "Contact Indigenous Beginnings or join the workshop listserv.",
+  title: "Contact",
+  description: CONTACT.intro,
 };
 
-export default function ContactPage() {
+export const instant = false;
+
+type Props = {
+  searchParams: Promise<{ reason?: string }>;
+};
+
+export default async function ContactPage({ searchParams }: Props) {
+  const { reason } = await searchParams;
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-      <p className="text-sm font-semibold uppercase tracking-wide text-moss">Connect</p>
-      <h1 className="mt-2 font-display text-4xl text-cedar sm:text-5xl">
-        Contact &amp; Listserv
-      </h1>
-      <p className="mt-4 max-w-2xl text-lg text-muted">
-        Reach Stephanie and the Indigenous Beginnings team, or sign up for workshop announcements.
-      </p>
+      <h1 className="font-display text-4xl text-cedar sm:text-5xl">Contact Us</h1>
+      <p className="mt-5 max-w-3xl text-lg text-charcoal">{CONTACT.intro}</p>
 
       <div className="mt-10 grid gap-12 lg:grid-cols-2">
         <section aria-labelledby="reach-heading" className="space-y-4">
@@ -32,36 +37,27 @@ export default function ContactPage() {
               {CONTACT_EMAIL}
             </a>
           </p>
-          <div>
-            <p className="font-semibold text-charcoal">Service areas</p>
-            <ul className="mt-1 text-base text-muted">
-              {SERVICE_AREAS.map((area) => (
-                <li key={area}>{area}</li>
-              ))}
-            </ul>
-          </div>
+          <p className="text-lg text-charcoal">
+            <SocialHandle linkClassName="font-semibold text-cedar" />
+          </p>
 
           <div className="border-t border-line pt-6">
-            <h3 className="font-display text-xl text-charcoal">Send an inquiry</h3>
-            <p className="mt-2 mb-4 text-base text-muted">
-              Messages are emailed to Stephanie via Resend.
-            </p>
-            <ContactForm />
+            <h3 className="font-display text-xl text-charcoal">Send a message</h3>
+            <div className="mt-4">
+              <ContactForm defaultReason={reason} />
+            </div>
           </div>
         </section>
 
         <section
-          aria-labelledby="listserv-heading"
+          aria-labelledby="mailing-list-heading"
           className="h-fit rounded-md border border-line bg-sand/50 p-5 sm:p-6"
         >
-          <h2 id="listserv-heading" className="font-display text-2xl text-charcoal">
-            Workshop listserv
+          <h2 id="mailing-list-heading" className="font-display text-2xl text-charcoal">
+            Stay Connected
           </h2>
-          <p className="mt-2 mb-4 text-base text-muted">
-            Standalone signup for upcoming workshop announcements. Unsubscribe anytime from email
-            links.
-          </p>
-          <ListservForm />
+          <p className="mt-2 mb-4 text-base text-charcoal">{CONTACT.stayConnected}</p>
+          <ListservForm source="contact" submitLabel="Join Our Mailing List" />
         </section>
       </div>
     </div>

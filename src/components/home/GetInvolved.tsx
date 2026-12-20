@@ -1,54 +1,33 @@
-import Image from "next/image";
 import { Button } from "@/components/ui/Button";
-import { galleryPublicPath } from "@/lib/gallery-url";
+import { ListservForm } from "@/components/forms/ListservForm";
+import { HOME } from "@/lib/content";
 
 export function GetInvolved() {
   return (
-    <section
-      className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-24"
-      aria-labelledby="involved-heading"
-    >
-      <Image
-        src={galleryPublicPath("Ancestral Homeland Stewardship.jpg")}
-        alt=""
-        fill
-        sizes="100vw"
-        className="object-cover object-center"
-      />
-      <div className="absolute inset-0 bg-[#18362a]/85" aria-hidden="true" />
+    <>
+      <section className="bg-forest px-4 py-16 sm:px-6 sm:py-20" aria-labelledby="support-heading">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 id="support-heading" className="font-display text-3xl text-white sm:text-4xl">
+            Support Our Work
+          </h2>
+          <p className="mt-5 text-lg text-white">{HOME.supportBody}</p>
+          <Button href="/get-involved#salmon-circle" variant="light" className="mt-8">
+            Make a Donation
+          </Button>
+        </div>
+      </section>
 
-      <div className="relative z-10 mx-auto max-w-5xl text-center">
-        <h2
-          id="involved-heading"
-          className="font-display text-3xl text-white sm:text-4xl md:text-5xl"
-        >
-          Get Involved
-        </h2>
-
-        <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-14">
-          <div className="flex flex-col items-center text-center">
-            <h3 className="font-display text-2xl text-white">Gather &amp; Learn</h3>
-            <p className="mt-3 max-w-sm text-base text-white/90">
-              Attend seasonal workshops in Tulalip and Nooksack — weaving, plant medicine,
-              harvesting, and traditional foods with community culture bearers.
-            </p>
-            <Button href="/workshops" className="mt-6 bg-ochre hover:bg-cedar">
-              View Workshops
-            </Button>
-          </div>
-
-          <div className="flex flex-col items-center text-center">
-            <h3 className="font-display text-2xl text-white">Support Our Work</h3>
-            <p className="mt-3 max-w-sm text-base text-white/90">
-              Fund elder honorariums, cedar and harvesting supplies, and the gatherings that keep
-              ancestral knowledge alive.
-            </p>
-            <Button href="/donate" variant="outline" className="mt-6">
-              Donate Today
-            </Button>
+      <section className="bg-cream px-4 py-16 sm:px-6 sm:py-20" aria-labelledby="stay-connected-heading">
+        <div className="mx-auto max-w-xl">
+          <h2 id="stay-connected-heading" className="font-display text-3xl text-charcoal sm:text-4xl">
+            Stay Connected
+          </h2>
+          <p className="mt-4 text-lg text-charcoal">{HOME.stayConnected}</p>
+          <div className="mt-6">
+            <ListservForm compact source="home-stay-connected" submitLabel="Join Our Mailing List" />
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

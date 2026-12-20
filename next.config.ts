@@ -2,6 +2,17 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  async redirects() {
+    return [
+      { source: "/gallery", destination: "/our-work", permanent: true },
+      { source: "/workshops", destination: "/gatherings", permanent: false },
+      {
+        source: "/donate",
+        destination: "/get-involved#salmon-circle",
+        permanent: false,
+      },
+    ];
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

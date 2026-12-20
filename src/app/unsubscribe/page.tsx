@@ -20,7 +20,7 @@ export default async function UnsubscribePage({ searchParams }: Props) {
 
   return (
     <div className="mx-auto max-w-lg px-4 py-16 sm:px-6">
-      <h1 className="font-display text-3xl text-cedar">Workshop listserv</h1>
+      <h1 className="font-display text-3xl text-cedar">Mailing list</h1>
       <p
         className={`mt-4 text-lg ${result.success ? "text-moss" : "text-danger"}`}
         role="status"

@@ -63,7 +63,7 @@ export function WorkshopList({ workshops, showFilters = true }: Props) {
 
       {filtered.length === 0 ? (
         <p className="border-t border-line py-8 text-muted">
-          No upcoming workshops in this category yet. Join the listserv to hear about the next
+          No upcoming gatherings in this category yet. Join the mailing list to hear about the next
           gathering.
         </p>
       ) : (

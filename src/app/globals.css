@@ -53,6 +53,11 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id],
+article[id] {
+  scroll-margin-top: 6.5rem;
+}
+
 body {
   background:
     radial-gradient(ellipse 80% 50% at 10% -10%, rgba(110, 59, 46, 0.08), transparent 55%),

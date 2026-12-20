@@ -58,6 +58,17 @@ export function RsvpModal({ workshop, open, onClose }: Props) {
         });
         return;
       }
+      if (formData.get("join_mailing_list") === "on") {
+        await fetch("/api/listserv", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: formData.get("email"),
+            full_name: formData.get("full_name"),
+            source: "rsvp-opt-in",
+          }),
+        });
+      }
       setState({ status: "success", message: data.message });
     } catch {
       setState({
@@ -152,6 +163,17 @@ export function RsvpModal({ workshop, open, onClose }: Props) {
             ))}
           </Select>
           <TextAreaNotes />
+          <div className="flex items-start gap-3">
+            <input
+              id="rsvp_mailing_list"
+              name="join_mailing_list"
+              type="checkbox"
+              className="mt-1.5 h-5 w-5 rounded border-line text-cedar"
+            />
+            <label htmlFor="rsvp_mailing_list" className="text-base text-charcoal">
+              Join our mailing list (optional)
+            </label>
+          </div>
           {state.status === "error" ? (
             <p className="text-danger" role="alert">
               {state.message}
